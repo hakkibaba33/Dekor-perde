@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siparişiniz İçin Teşekkür Ederiz | DEKOR PERDE</title>
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="/assets/js/config.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: linear-gradient(135deg, #f5f0eb 0%, #e8e4df 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .success-box { background: white; padding: 60px 50px; border-radius: 20px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.1); max-width: 560px; width: 100%; animation: slideUp 0.6s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .success-icon { width: 90px; height: 90px; background: linear-gradient(135deg, #d1fae5, #a7f3d0); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 28px; font-size: 42px; animation: scaleIn 0.5s ease 0.3s both; }
+        @keyframes scaleIn { from { transform: scale(0); } to { transform: scale(1); } }
+        h1 { font-family: 'Playfair Display', Georgia, serif; color: #1a1a1a; margin-bottom: 12px; font-size: 2rem; font-weight: 600; }
+        .subtitle { color: #666; line-height: 1.7; font-size: 1rem; margin-bottom: 8px; }
+        .status-box { background: #f9fafb; border-radius: 12px; padding: 20px; margin: 24px 0; border: 1px solid #e5e7eb; }
+        .status-loading { color: #c9a96e; font-weight: 600; }
+        .status-success { color: #059669; font-weight: 600; }
+        .status-error { color: #dc2626; font-weight: 600; }
+        .order-id { background: #1a1a1a; color: #c9a96e; padding: 10px 20px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 14px; margin: 12px 0; display: inline-block; letter-spacing: 1px; }
+        .order-details { text-align: left; margin-top: 20px; }
+        .order-details h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: #999; margin-bottom: 12px; font-weight: 600; }
+        .detail-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 14px; gap: 12px; }
+        .detail-row:last-child { border-bottom: none; }
+        .detail-label { color: #666; }
+        .detail-value { color: #1a1a1a; font-weight: 500; text-align: right; }
+        .items-summary-section { text-align: left; margin-top: 22px; padding-top: 16px; border-top: 1px solid #eee; }
+        .items-summary-section h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: #999; margin-bottom: 12px; font-weight: 600; }
+        .summary-item-card { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 12px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; margin-bottom: 8px; font-size: 13.5px; }
+        .summary-item-card:last-child { margin-bottom: 0; }
+        .summary-item-name { font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+        .summary-item-meta { color: #666; font-size: 12px; margin-bottom: 4px; }
+        .summary-item-status { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+        .summary-item-status.order-item { background: #fef3c7; color: #b45309; }
+        .summary-item-status.in-stock-item { background: #dcfce7; color: #15803d; }
+        .summary-item-right { text-align: right; font-weight: 600; color: #1a1a1a; white-space: nowrap; }
+        .home-btn { display: inline-block; margin-top: 28px; padding: 16px 40px; background: #1a1a1a; color: white; text-decoration: none; border-radius: 100px; font-weight: 600; transition: all 0.3s; border: none; cursor: pointer; font-size: 15px; }
+        .home-btn:hover { background: #c9a96e; color: #1a1a1a; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,169,110,0.3); }
+        .spinner { display: inline-block; width: 20px; height: 20px; border: 3px solid #c9a96e; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; margin-right: 8px; vertical-align: middle; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .hidden { display: none !important; }
+        .retry-btn { display: inline-block; margin-top: 12px; padding: 10px 24px; background: #dc2626; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        .retry-btn:hover { background: #b91c1c; }
+        @media (max-width: 480px) { .success-box { padding: 40px 24px; } h1 { font-size: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="success-box">
+        <div class="success-icon">✅</div>
+        <h1>Siparişiniz İçin Teşekkür Ederiz!</h1>
+        <p class="subtitle">Ödemeniz işleniyor. Lütfen bekleyin...</p>
+        <div class="status-box" id="status-box">
+            <p id="status-text" class="status-loading"><span class="spinner"></span>Ödeme kontrol ediliyor...</p>
+        </div>
+        <div id="order-info" class="hidden">
+            <div class="order-details" id="order-details"></div>
+            <div class="items-summary-section" id="items-summary-section"></div>
+        </div>
+        <a href="/" class="home-btn">Mağazaya Dön</a>
+    </div>
+
+    <script>
+        function escapeHtmlText(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = String(text);
+            return div.innerHTML;
+        }
+
+        function formatPrice(amount) {
+            const num = Number(amount) || 0;
+            const symbol = (typeof CONFIG !== 'undefined' && CONFIG.CURRENCY) ? CONFIG.CURRENCY : 'TL';
+            return `${num.toLocaleString('tr-TR')} ${symbol}`;
+        }
+
+        function resolveItemStockStatus(item) {
+            const deliveryText = String(item?.delivery || item?.delivery_time || '')
+                .toLowerCase()
+                .replace(/[–—]/g, '-');
+
+            const isCustomOrder =
+                Boolean(item?.is_bestallningsvara) ||
+                deliveryText.includes('4-8') ||
+                deliveryText.includes('3-5') ||
+                deliveryText.includes('özel sipariş') ||
+                deliveryText.includes('beställningsvara') ||
+                deliveryText.includes('bestallningsvara');
+
+            return {
+                isBestallningsvara: isCustomOrder,
+                label: item?.stock_status_label || (isCustomOrder ? 'Özel Sipariş' : 'Stokta')
+            };
+        }
+
+        async function processOrder() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const paymentIntentId = urlParams.get('payment_intent');
+            const paymentIntentClientSecret = urlParams.get('payment_intent_client_secret');
+            const redirectStatus = urlParams.get('redirect_status');
+
+            console.log('>>> Tesekkur sayfasi yuklendi');
+            console.log('>>> payment_intent:', paymentIntentId);
+            console.log('>>> redirect_status:', redirectStatus);
+
+            const statusText = document.getElementById('status-text');
+            const orderInfo = document.getElementById('order-info');
+            const orderDetails = document.getElementById('order-details');
+            const itemsSummarySection = document.getElementById('items-summary-section');
+
+            // localStorage'dan sipariş bilgilerini al
+            let pendingOrder = null;
+            try {
+                const rawPending = localStorage.getItem('DEKORIST_pending_order') || localStorage.getItem('dekorist_pending_order');
+                pendingOrder = rawPending ? JSON.parse(rawPending) : null;
+            } catch (e) {
+                console.error('pendingOrder parse hatasi:', e);
+            }
+
+            if (!paymentIntentId) {
+                statusText.className = 'status-error';
+                statusText.innerHTML = '❌ Ödeme bilgisi bulunamadı.';
+                return;
+            }
+
+            let isPaymentSuccessful = false;
+
+            if (redirectStatus === 'succeeded') {
+                console.log('>>> redirect_status = succeeded, Stripe kontrolü atlanıyor');
+                isPaymentSuccessful = true;
+            } else if (paymentIntentClientSecret) {
+                try {
+                    console.log('>>> Stripe ödeme kontrolü...');
+                    const stripe = Stripe(CONFIG.STRIPE.PUBLISHABLE_KEY);
+                    const { paymentIntent } = await stripe.retrievePaymentIntent(paymentIntentClientSecret);
+                    console.log('>>> PaymentIntent status:', paymentIntent.status);
+                    isPaymentSuccessful = paymentIntent.status === 'succeeded';
+                } catch (stripeErr) {
+                    console.error('>>> Stripe kontrol hatasi:', stripeErr);
+                }
+            }
+
+            if (!isPaymentSuccessful) {
+                statusText.className = 'status-error';
+                statusText.innerHTML = '❌ Ödeme başarısız oldu veya iptal edildi.';
+                return;
+            }
+
+            // Ödeme başarılı! Siparişi kaydet
+            statusText.className = 'status-loading';
+            statusText.innerHTML = '<span class="spinner"></span>Siparişiniz kaydediliyor...';
+
+            if (!pendingOrder) {
+                statusText.className = 'status-error';
+                statusText.innerHTML = '❌ Sipariş bilgisi bulunamadı. Lütfen müşteri hizmetleriyle iletişime geçin.';
+                return;
+            }
+
+            try {
+                const rawItems = Array.isArray(pendingOrder.items) ? pendingOrder.items : [];
+                const enrichedConfirmItems = rawItems.map(item => {
+                    const statusInfo = resolveItemStockStatus(item);
+                    return {
+                        ...item,
+                        is_bestallningsvara: statusInfo.isBestallningsvara,
+                        stock_status_label: statusInfo.label
+                    };
+                });
+
+                const confirmData = {
+                    payment_intent_id: paymentIntentId,
+                    items: enrichedConfirmItems,
+                    customer: pendingOrder.customer,
+                    shipping_fee: pendingOrder.shipping?.fee ?? null,
+                    shipping_info: pendingOrder.shipping || null
+                };
+
+                console.log('>>> confirm-order istegi gonderiliyor...');
+
+                const response = await fetch(CONFIG.API.CONFIRM_ORDER, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(confirmData)
+                });
+
+                const result = await response.json();
+                console.log('>>> confirm-order sonuc:', result);
+
+                if (!response.ok) {
+                    throw new Error(result.error || 'Bir hata oluştu');
+                }
+
+                // Başarılı! Detayları göster
+                localStorage.removeItem('DEKORIST_pending_order');
+                localStorage.removeItem('dekorist_pending_order');
+                localStorage.removeItem('siteCartItems');
+                localStorage.removeItem('DEKORIST_checkout_customer');
+
+                statusText.className = 'status-success';
+                statusText.innerHTML = '✅ Siparişiniz onaylandı!';
+
+                const total = enrichedConfirmItems.reduce((sum, item) =>
+                    sum + (parseFloat(item.price) * (item.quantity || 1)), 0);
+
+                orderInfo.classList.remove('hidden');
+                orderDetails.innerHTML =
+                    '<h3>Sipariş Detayları</h3>' +
+                    '<div class="detail-row"><span class="detail-label">Sipariş Numarası:</span><span class="detail-value">#' + escapeHtmlText(result.orderNumber || 'N/A') + '</span></div>' +
+                    '<div class="detail-row"><span class="detail-label">Ödeme ID:</span><span class="detail-value">' + escapeHtmlText(paymentIntentId) + '</span></div>' +
+                    '<div class="detail-row"><span class="detail-label">Toplam:</span><span class="detail-value">' + formatPrice(total) + '</span></div>' +
+                    '<div class="detail-row"><span class="detail-label">Ödeme Yöntemi:</span><span class="detail-value">Kart</span></div>' +
+                    '<div class="detail-row"><span class="detail-label">Durum:</span><span class="detail-value">Onaylandı</span></div>' +
+                    (pendingOrder.customer?.email ? '<div class="detail-row"><span class="detail-label">E-posta:</span><span class="detail-value">' + escapeHtmlText(pendingOrder.customer.email) + '</span></div>' : '') +
+                    '<div class="detail-row"><span class="detail-label">Ürün Adedi:</span><span class="detail-value">' + enrichedConfirmItems.length + ' adet</span></div>';
+
+                if (itemsSummarySection) {
+                    const itemsHtml = enrichedConfirmItems.map(item => {
+                        const qty = item.quantity || 1;
+                        const lineTotal = (parseFloat(item.price) || 0) * qty;
+                        const variantLabel = item.size || item.variants || 'Standart';
+                        const colorLabel = item.color ? ' (' + item.color + ')' : '';
+                        const statusInfo = resolveItemStockStatus(item);
+                        const statusBadgeClass = statusInfo.isBestallningsvara ? 'order-item' : 'in-stock-item';
+
+                        return `
+                            <div class="summary-item-card">
+                                <div>
+                                    <div class="summary-item-name">${escapeHtmlText(item.name || 'Ürün')} × ${qty}</div>
+                                    <div class="summary-item-meta">${escapeHtmlText(variantLabel + colorLabel)}</div>
+                                    <span class="summary-item-status ${statusBadgeClass}">${escapeHtmlText(statusInfo.label)}</span>
+                                </div>
+                                <div class="summary-item-right">${formatPrice(lineTotal)}</div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    itemsSummarySection.innerHTML = '<h3>Ürünler ve Teslimat Durumu</h3>' + itemsHtml;
+                }
+
+            } catch (error) {
+                console.error('>>> Hata:', error);
+                statusText.className = 'status-error';
+                statusText.innerHTML = '❌ Bir hata oluştu: ' + escapeHtmlText(error.message) +
+                    '<br><button type="button" class="retry-btn" onclick="location.reload()">Tekrar Dene</button>';
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', processOrder);
+        } else {
+            processOrder();
+        }
+    </script>
+</body>
+</html>

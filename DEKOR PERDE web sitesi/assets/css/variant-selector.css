@@ -1,0 +1,685 @@
+/* ==========================================
+   RENK SWATCH'LARI - Rugvista Stili (GÜNCEL v3)
+   ========================================== */
+
+#color-selector {
+    margin-bottom: 15px;
+    display: none; 
+}
+
+#color-selector.active {
+    display: block;
+}
+
+.color-label-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.variant-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dk-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.selected-color-name {
+    font-size: 13px;
+    color: var(--dk-text-light);
+    font-weight: 500;
+}
+
+.color-swatches-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.color-swatch-btn {
+    width: 52px;
+    height: 52px;
+    border: none; 
+    box-shadow: 0 0 0 1px var(--dk-border); 
+    border-radius: 1px;
+    padding: 3px;
+    cursor: pointer;
+    background: var(--dk-white);
+    transition: box-shadow 0.15s ease, transform 0.15s ease; 
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* HOVER: Üzerine gelince koyu çerçeve */
+.color-swatch-btn:hover {
+    box-shadow: 0 0 0 2px #1a1a1a; 
+    transform: scale(1.05);
+}
+
+/* ACTIVE (SEÇİLİ HALE): Simsiyah kalın ram burada kilitli kalır */
+.color-swatch-btn.active {
+    box-shadow: 0 0 0 2.5px #000000 !important; /* Kesin ve net siyah halka */
+    transform: scale(1.05); 
+    background: #fff !important;
+}
+
+.color-swatch-btn:disabled,
+.color-swatch-btn.out-of-stock {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important; 
+    box-shadow: 0 0 0 1px var(--dk-border) !important; 
+}
+
+.color-swatch-btn:disabled::after,
+.color-swatch-btn.out-of-stock::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1px;
+    height: 70%;
+    background: #999;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.color-swatch-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 1px;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    display: block;
+}
+
+.color-swatch-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ==========================================
+   ÖLÇÜ DROPDOWN - Rugvista Stili (YENI)
+   ========================================== */
+
+#size-dropdown-wrapper {
+    margin-bottom: 10px;
+    display: none; /* JS ile aktif edilecek */
+}
+
+#size-dropdown-wrapper.active {
+    display: block;
+}
+
+/* Dropdown trigger butonu */
+.size-dropdown-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border: 1.5px solid var(--dk-border);
+    border-radius: var(--dk-radius-sm);
+    background: var(--dk-white);
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.size-dropdown-trigger:hover {
+    border-color: var(--dk-text-light);
+}
+
+.size-dropdown-trigger.open {
+    border-color: var(--dk-primary);
+}
+
+.size-dropdown-trigger.open i {
+    transform: rotate(180deg);
+}
+
+/* Sol taraf: renk preview + ölçü text */
+.dropdown-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Küçük renk preview (dropdown içinde) */
+.dropdown-color-preview {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid var(--dk-border);
+    display: none; /* Renk seçilince JS ile visible */
+    flex-shrink: 0;
+}
+
+.dropdown-color-preview.visible {
+    display: block;
+}
+
+/* Ölçü text */
+.dropdown-size-text {
+    font-weight: 500;
+    color: var(--dk-primary);
+    font-size: 15px;
+}
+
+/* Sağ ok ikonu */
+.size-dropdown-trigger i {
+    color: var(--dk-text-light);
+    font-size: 14px;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   STOK BİLGİSİ - Rugvista Stili (YENI)
+   ========================================== */
+
+.stock-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0 6px 0;
+    padding: 0 4px;
+    display: none; /* JS ile aktif edilecek */
+}
+
+.stock-info.active {
+    display: flex;
+}
+
+
+
+.stock-dot {
+    width: 20px;
+    height: 20px;
+    color: #fff;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stock-check {
+    width: 15px;
+    height: 15px;
+}
+
+
+.stock-dot.in-stock {
+    background: #4caf50;
+}
+
+.stock-dot.low {
+    background: #ff9800;
+}
+
+.stock-dot.out {
+    background: #f44336;
+}
+
+.stock-text {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.stock-text.in-stock {
+    color: #333;
+}
+
+.stock-text.low {
+    color: #e65100;
+}
+
+.stock-text.out {
+    color: #c62828;
+}
+
+
+/* ==========================================
+   DRAWER GÜNCELLEMELERİ (YENI)
+   ========================================== */
+
+/* Drawer overlay - z-index düzeltmesi */
+.variant-drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 26, 26, 0.5);
+    z-index: 99999;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.variant-drawer-overlay.open {
+    display: block;
+    opacity: 1;
+}
+
+/* Drawer */
+.variant-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 420px;
+    height: 100%;
+    background: var(--dk-white);
+    z-index: 100000;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--dk-shadow-lg);
+}
+
+.variant-drawer.open {
+    transform: translateX(0);
+}
+
+/* Drawer header */
+.variant-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--dk-border);
+    flex-shrink: 0;
+}
+
+.variant-drawer-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dk-primary);
+}
+
+.close-drawer-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: var(--dk-secondary);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--dk-text);
+    transition: background 0.2s;
+}
+
+.close-drawer-btn:hover {
+    background: var(--dk-accent);
+    color: var(--dk-white);
+}
+
+/* Drawer body */
+.variant-drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+    background: #ffffff;
+}
+
+/* Drawer içindeki varyasyon satırları */
+.variant-drawer-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border: 1px solid #e6e6e6;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+    background: #ffffff;
+}
+
+.variant-drawer-item:hover:not(.out-of-stock) {
+    border-color: #1a1a1a;
+    background: #fafafa;
+}
+
+.variant-drawer-item.selected {
+    border-color: #1a1a1a;
+    background: #f7f7f7;
+}
+
+.variant-drawer-item.out-of-stock {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Drawer içindeki resim */
+.variant-drawer-image {
+    width: 60px;
+    height: 78px;
+    border-radius: 3px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #f4f4f4;
+    border: 1px solid #eeeeee;
+}
+
+.variant-drawer-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Drawer içindeki bilgi */
+.variant-drawer-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.variant-size {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.variant-price {
+    font-size: 15px;
+    color: #444444;
+    font-weight: 500;
+}
+
+.variant-stock {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.variant-stock.in-stock {
+    color: #555555;
+}
+
+.variant-stock.low {
+    color: #7a5c2e;
+}
+
+.variant-stock.out {
+    color: #8a3b3b;
+}
+
+/* Check ikonu */
+.variant-check {
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+.variant-drawer-item.selected .variant-check {
+    color: var(--dk-primary);
+}
+
+.variant-drawer-item:not(.selected) .variant-check {
+    color: var(--dk-border);
+}
+
+
+/* ==========================================
+   VARYASYON AKORDIYONU - GÜNCELLENMİŞ v4 (Titreşimsiz)
+   ========================================== */
+
+.variant-accordion-box {
+    /* Fiziksel border yerine box-shadow kullanarak titremeyi sıfırladık */
+    box-shadow: 0 0 0 1px #ccc; 
+    background-color: #fff;
+    border-radius: 2px;
+    overflow: hidden;
+    background: #fff;                      /* Beyaz arka plan - sabit */
+    margin: 10px 0;
+    
+    /* Sadece gölge geçişini yumuşatıyoruz */
+    transition: box-shadow 0.15s ease;  
+}
+
+/* HOVER: Etrafındaki çizgi boyutları bozmadan kalınlaşır */
+.variant-accordion-box:hover {
+    box-shadow: 0 0 0 2px #1a1a1a;         /* 2px kalınlığında siyah çizgi */
+}
+
+.variant-accordion-box.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.variant-accordion-box.disabled .accordion-title {
+    color: var(--dk-text-light);
+}
+
+.variant-accordion-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 16px;        /* İnce padding */
+    background: #fff;          /* Beyaz arka plan - SABİT */
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+/* HOVER: Butonun arka planı değişmesin! */
+.variant-accordion-header:hover {
+    background: #fff;          /* Beyaz kalsın */
+}
+
+.variant-accordion-header:active {
+    background: #fff;          /* Beyaz kalsın */
+}
+
+.variant-accordion-header .accordion-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.variant-accordion-header .accordion-left > i {
+    font-size: 18px;
+    color: var(--dk-text-light);
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.variant-accordion-header .accordion-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.variant-accordion-header .accordion-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dk-primary);
+}
+
+.variant-accordion-header .accordion-subtitle {
+    font-size: 15px;
+    color: var(--dk-text-light);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.variant-accordion-header .accordion-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+.variant-accordion-header .accordion-status {
+    font-size: 11px;
+    color: var(--dk-accent);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.variant-accordion-header .accordion-chevron {
+    font-size: 13px;
+    color: var(--dk-text-light);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+/* ==========================================
+   GUVEN ROZETLERI (KORUNUYOR)
+   ========================================== */
+
+.product-trust-badges {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 20px 0 25px 0;
+    padding: 16px;
+    background-color: var(--dk-secondary);
+    border-radius: var(--dk-radius);
+    border: 1px solid var(--dk-border);
+}
+
+.badge-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--dk-primary);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    font-family: var(--dk-font-body);
+}
+
+.badge-item i {
+    color: var(--dk-accent);
+    font-size: 16px;
+    width: 24px;
+    text-align: center;
+    transition: var(--dk-transition);
+}
+
+.product-trust-badges:hover .badge-item i {
+    color: var(--dk-accent-hover);
+}
+
+.badge-item span strong {
+    font-weight: 700;
+    color: var(--dk-primary);
+}
+
+
+/* ==========================================
+   MOBIL RESPONSIVE (YENI + KORUNAN)
+   ========================================== */
+
+@media (max-width: 768px) {
+    /* Renk swatch'ları mobil */
+    .color-swatch-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* Dropdown mobil */
+    .size-dropdown-trigger {
+        padding: 12px 14px;
+    }
+
+    .dropdown-color-preview {
+        width: 28px;
+        height: 28px;
+    }
+
+    /* Drawer mobil */
+    .variant-drawer {
+        max-width: 100%;
+    }
+
+    .variant-drawer-item {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .variant-drawer-image {
+        width: 50px;
+        height: 67px;
+    }
+
+    .variant-size {
+        font-size: 14px;
+    }
+
+    /* Eski stiller mobil */
+    .variant-accordion-box {
+        margin: 15px 0;
+    }
+
+    .product-trust-badges {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .badge-item {
+        font-size: 13px;
+    }
+}
+
+
+/* ==========================================
+   BODY DRAWER ACIK KENN SCROLL KILIT
+   ========================================== */
+
+body.drawer-open {
+    overflow: hidden;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

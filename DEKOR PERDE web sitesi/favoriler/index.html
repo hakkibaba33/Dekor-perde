@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorilerim | DEKOR PERDE</title>
+
+    <meta name="google-site-verification" content="P3JBpD-WcyvGlOGQnA5MK-UTGKS9IDMeDCUqSXK3GKI" />
+
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-GC40MGMLE1"></script>
+
+    <!-- Temel meta tag'ler (JS ile güncellenecek) -->
+    <meta name="description" content="DEKOR PERDE favori ürün listenizi görüntüleyin ve beğendiğiniz perde ile halı modellerini inceleyin.">
+    <meta name="keywords" content="favoriler, istek listesi, dekor perde, perde, halı">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical (JS ile güncellenecek) -->
+    <link rel="canonical" href="https://www.dekorperde.com.tr/favoriler/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DEKOR PERDE">
+    <meta property="og:title" content="Favorilerim | DEKOR PERDE">
+    <meta property="og:description" content="DEKOR PERDE favori ürün listenizi görüntüleyin.">
+    <meta property="og:url" content="https://www.dekorperde.com.tr/favoriler/">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://mowyhsssmpjrwxzvelax.supabase.co">
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/common.css">
+    <link rel="stylesheet" href="/assets/css/card.css">
+    <link rel="stylesheet" href="/assets/css/category.css">
+    <style>
+        /* Wishlist Ozel Stiller */
+        .wishlist-page-container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 140px 10px 60px;
+            min-height: 60vh;
+        }
+
+        .wishlist-header {
+            padding: 30px 0 20px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .wishlist-header h1 {
+            font-size: 2.2rem;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        #wishlist-count-text {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #888;
+            font-weight: 500;
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .wishlist-grid .product-card {
+            height: 100%;
+        }
+
+        .product-card.product-removed {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.4s ease;
+            pointer-events: none;
+        }
+
+        @media (min-width: 768px) {
+            .wishlist-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .wishlist-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        .wishlist-empty-state {
+            text-align: center;
+            padding: 100px 20px;
+            display: none;
+        }
+
+        .wishlist-empty-state h3 {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .btn-explore {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #fff;
+            padding: 15px 45px;
+            border-radius: 5px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-explore:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+
+        .product-removed {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.4s ease;
+            pointer-events: none;
+        }
+
+        /* Wishlist'te kalp her zaman kirmizi */
+        .wishlist-btn.active i {
+            color: var(--dk-accent) !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== TOP BAR ========== -->
+<div class="top-bar" id="top-bar">
+    <div class="top-bar-inner">
+        <div class="top-bar-left">
+            <div class="top-bar-slider">
+                <div class="top-bar-item">
+                    <img src="/assets/images/truck.svg" alt="Teslimat Süresi" width="28" height="28">
+                    Özel Sipariş • 3–5 İş Gününde Kargo
+                </div>
+                <div class="top-bar-item">
+                    <img src="/assets/images/iade.svg" alt="İade Hakkı" width="28" height="28">
+                    14 Gün Kolay İade
+                </div>
+                <div class="top-bar-item">
+                    <img src="/assets/images/door.svg" alt="Adrese Teslimat" width="28" height="28">
+                    Adrese Teslimat
+                </div>
+                <div class="top-bar-item">
+                    <img src="/assets/images/truck.svg" alt="Teslimat Süresi" width="28" height="28">
+                    Özel Sipariş • 3–5 İş Gününde Kargo
+                </div>
+            </div>
+        </div>
+        <div class="top-bar-right">
+            🔥 Seçili perde ve halı modellerinde özel indirimler!
+        </div>
+    </div>
+</div>
+
+<!-- ========== MAIN HEADER ========== -->
+<header class="main-header" id="main-header">
+    <div class="header-main">
+        <div class="header-left">
+            <button type="button" class="menu-toggle-btn" id="open-mobile-menu-btn" aria-label="Menüyü aç">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="/" class="logo">DEKOR PERDE</a>
+        </div>
+
+        <nav class="desktop-nav" aria-label="Ana Menü">
+            <ul class="nav-list" id="desktop-nav-list">
+                <li><a href="/perde/">Perde</a></li>
+                <li><a href="/hali/">Halı</a></li>
+                <li><a href="/kampanyalar/" class="nav-sale">Kampanyalar</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+            <button type="button" class="header-icon-btn" id="search-open-btn" title="Ara" aria-label="Ara">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </button>
+            <a href="/favoriler/" class="header-icon-btn" title="Favoriler" aria-label="Favoriler">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span class="icon-badge wishlist-count-badge">0</span>
+            </a>
+            <button type="button" class="header-icon-btn" id="open-mini-cart-btn" title="Sepetim" aria-label="Sepetim">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <span class="icon-badge cart-count-badge">0</span>
+            </button>
+        </div>
+    </div>
+    <div class="mega-menu-panel" id="mega-menu-panel" aria-hidden="true"></div>
+</header>
+
+<!-- ========== SEARCH POPUP ========== -->
+<div class="search-popup-overlay" id="search-popup-overlay">
+    <div class="search-popup-inner">
+        <button type="button" class="search-close-btn" id="close-search-popup" aria-label="Aramayı kapat">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div class="search-field-wrap">
+            <svg class="search-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="live-search-input" class="search-input-field" placeholder="Ürün adı, model veya renk ara..." autocomplete="off">
+        </div>
+        <div id="search-results-display" style="display: none;"></div>
+    </div>
+</div>
+
+<!-- ========== MOBIL MENU ========== -->
+<div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+<div class="mobile-menu-drawer" id="mobile-menu-drawer">
+    <div class="mobile-menu-header">
+        <a href="/" class="logo">DEKOR PERDE</a>
+        <button type="button" class="mobile-close-btn" id="close-mobile-menu" aria-label="Menüyü kapat">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+    </div>
+    <div class="mobile-menu-body">
+        <nav>
+            <ul class="mobile-nav-list">
+                <li><a href="/perde/">Perde</a></li>
+                <li><a href="/hali/">Halı</a></li>
+                <li><a href="/kampanyalar/" class="mobile-sale">Kampanyalar</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="mobile-menu-footer">
+        © 2021 - 2026 DEKOR PERDE
+    </div>
+</div>
+
+<!-- ========== MINI CART ========== -->
+<div class="mini-cart-overlay" id="mini-cart-overlay"></div>
+<div class="mini-cart-drawer" id="mini-cart-drawer">
+    <div class="mini-cart-header">
+        <h3>Sepetim</h3>
+        <button type="button" class="mini-cart-close" id="close-mini-cart" aria-label="Sepeti kapat">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+    </div>
+    <div class="mini-cart-body">
+        <div class="cart-empty-state" id="cart-empty-state">
+            <svg class="cart-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <p>Sepetiniz şu an boş.</p>
+            <a href="/perde/" class="cart-empty-btn">Alışverişe Başla</a>
+        </div>
+        <div class="cart-filled-state" id="cart-filled-state" style="display: none;"></div>
+    </div>
+    <div class="mini-cart-footer" id="mini-cart-footer" style="display: none;">
+        <div class="cart-summary-line">
+            <span class="summary-label">Kargo</span>
+            <span class="summary-value" id="cart-shipping-cost">Ödeme adımında hesaplanır</span>
+        </div>
+        <div class="cart-summary-line discount-line" id="discount-wrapper" style="display: none;">
+            <span class="summary-label">İndirim:</span>
+            <span class="summary-value discount-amount" id="cart-total-discount"></span>
+        </div>
+        <hr class="cart-divider">
+        <div class="cart-summary-line grand-total-line">
+            <span class="summary-label">Toplam <span class="tax-note">(KDV dahil)</span></span>
+            <span class="summary-value" id="cart-grand-total"></span>
+        </div>
+        <a href="/odeme/" class="checkout-btn">Ödemeye Geç</a>
+    </div>
+</div>
+
+<main class="wishlist-page-container">
+    <div class="wishlist-header">
+        <h1>Favorilerim</h1>
+        <p id="wishlist-count-text"></p>
+    </div>
+
+    <div id="wishlist-grid" class="wishlist-grid"></div>
+
+    <div id="wishlist-empty" class="wishlist-empty-state">
+        <h3>Favori listeniz şu an boş</h3>
+        <a href="/tum-urunler/" class="btn-explore">Ürünleri Keşfet</a>
+    </div>
+</main>
+
+<!-- ========== GOOGLE REVIEWS ========== -->
+<section class="google-reviews-section">
+    <div class="reviews-container">
+        <div class="reviews-header">
+            <div class="google-badge">
+                <img src="https://www.gstatic.com/images/branding/product/1x/googleg_48dp.png" alt="Google" class="google-logo">
+                <div class="rating-info">
+                    <div class="rating-row">
+                        <span class="rating-score">4.8</span>
+                        <div class="stars-outer">
+                            <span class="stars-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <div class="stars-inner" style="width: 96%;">
+                                <span class="stars-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="review-count">Müşteri değerlendirmeleri</span>
+                </div>
+            </div>
+            <h2 class="reviews-title">Müşterilerimiz ne diyor?</h2>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-meta">
+                    <span class="reviewer-name">Emre Kaya</span>
+                    <span class="review-date">1 yıl önce</span>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Salonumuz için iki halı aldık; hem kumaş dokusu hem de fiyat/performans oranı gerçekten çok başarılıydı."</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-meta">
+                    <span class="reviewer-name">Selin Demir</span>
+                    <span class="review-date">1 yıl önce</span>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Uzun zaman önce aldığım perde ve halılar hâlâ ilk günkü gibi. Kaymaz tabanı ve kolay temizlenebilmesi çok pratik."</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-meta">
+                    <span class="reviewer-name">Ahmet Özmehak</span>
+                    <span class="review-date">2 ay önce</span>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Çok ilgili ve özenli bir hizmet aldık, teşekkürler."</p>
+            </div>
+        </div>
+
+        <div class="reviews-footer">
+            <a href="https://g.page/r/Ccgg-v-8e685EBM/review" target="_blank" class="view-all-reviews">
+                Tüm değerlendirmeleri Google'da gör
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer class="modern-footer">
+    <div class="footer-main">
+        <div class="footer-inner">
+            <div class="grid-container">
+                <!-- 1. Brand Kolonu -->
+                <div class="footer-col brand-col">
+                    <h2 class="footer-logo">DEKOR PERDE</h2>
+                    <p>Eviniz için özenle seçilmiş perde ve halı modelleri. Kaliteli kumaş, şık tasarım ve özenli işçilik.</p>
+                </div>
+
+                <!-- 2. Akordeon Kolonu -->
+                <div class="footer-col acc-col">
+                    <h3 class="acc-trigger">
+                        Müşteri Hizmetleri &amp; Sözleşmeler
+                        <i class="fas fa-chevron-down"></i>
+                    </h3>
+                    <ul class="acc-content">
+                        <li><a href="/iletisim/">İletişim</a></li>
+                        <li><a href="/mesafeli-satis-sozlesmesi/">Mesafeli Satış Sözleşmesi</a></li>
+                        <li><a href="/iptal-iade-kosullari/">İptal ve İade Koşulları</a></li>
+                        <li><a href="/gizlilik-politikasi/">Gizlilik ve KVKK Politikası</a></li>
+                    </ul>
+                </div>
+
+                <!-- 3. Newsletter Kolonu -->
+                <div class="footer-col newsletter-col">
+                    <h3>E-Bülten</h3>
+                    <p class="newsletter-desc">Yeni koleksiyonlardan ve kampanyalardan ilk senin haberin olsun.</p>
+                    <form class="m-newsletter-form">
+                        <input type="email" placeholder="E-posta adresiniz" required>
+                        <button type="submit">Kaydol</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-methods">
+        <div class="footer-inner method-grid">
+            <div class="method-box">
+                <h4>Kargo &amp; Teslimat</h4>
+                <div class="icons-row">
+                    <img src="/assets/images/dhl.png" alt="Kargo">
+                    <img src="/assets/images/ups.svg" alt="Kurye">
+                </div>
+            </div>
+
+            <div class="method-box">
+                <h4>Güvenli Ödeme</h4>
+                <div class="icons-row">
+                    <img src="/assets/images/visa.svg" alt="Visa">
+                    <img src="/assets/images/mastercard.svg" alt="Mastercard">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-inner bottom-flex">
+            <div class="bottom-left">
+                <p>&copy; 2021 - 2026 DEKOR PERDE</p>
+            </div>
+            <div class="bottom-center">
+                <span class="center-logo">DEKOR PERDE</span>
+            </div>
+            <div class="bottom-right">
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" title="Instagram">
+                        <img src="/assets/images/instagram.svg" alt="Instagram">
+                    </a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" title="Facebook">
+                        <img src="/assets/images/facebook.svg" alt="Facebook">
+                    </a>
+                    <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" title="Pinterest">
+                        <img src="/assets/images/pinterest.svg" alt="Pinterest">
+                    </a>
+                    <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" title="TikTok">
+                        <img src="/assets/images/tiktok.svg" alt="TikTok">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ============================================
+     WHATSAPP FLOATING BUTTON
+     ============================================ -->
+<a href="https://wa.me/905000000000?text=Merhaba!%20DEKOR%20PERDE%20hakk%C4%B1nda%20bir%20sorum%20var."
+   target="_blank"
+   rel="noopener noreferrer"
+   class="whatsapp-float"
+   aria-label="WhatsApp üzerinden bize ulaşın">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/>
+    </svg>
+</a>
+
+    <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/mega-menu.js"></script>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/card.js"></script>
+    <script src="/assets/js/wishlist.js"></script>
+</body>
+</html>

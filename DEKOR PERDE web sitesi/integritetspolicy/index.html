@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Integritetspolicy</title>
+
+       <meta name="google-site-verification" content="P3JBpD-WcyvGlOGQnA5MK-UTGKS9IDMeDCUqSXK3GKI" />
+    
+         <script defer src="https://www.googletagmanager.com/gtag/js?id=G-GC40MGMLE1"></script>
+    
+    <!-- Temel meta tag'ler (JS ile güncellenecek) -->
+    <meta name="description" content="">
+    <meta name="keywords" content="">  <!-- 👈 BUNU EKLE -->
+    <meta name="robots" content="index, follow">
+    
+    <!-- Canonical (JS ile güncellenecek) -->
+    <link rel="canonical" href="">
+    
+    <!-- Open Graph (JS ile güncellenecek) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DEKORIST">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+     
+    <link rel="preconnect" href="https://mowyhsssmpjrwxzvelax.supabase.co">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/common.css">
+    <link rel="stylesheet" href="/assets/css/reset.css">
+   
+
+<script>
+// Hash router'ı kaldır, normal URL'ye yönlendir
+if (window.location.hash && window.location.hash.includes('/produkt/')) {
+    const cleanUrl = window.location.hash.replace('#', '');
+    window.location.replace(cleanUrl);
+}
+</script>
+</head>
+<body>
+
+<!-- ========== TOP BAR ========== -->
+<div class="top-bar" id="top-bar">
+    <div class="top-bar-inner">
+        <div class="top-bar-left">
+            <div class="top-bar-slider">
+                <div class="top-bar-item">
+                    <img src="/assets/images/truck.svg" alt="Leveranstid" width="28" height="28">
+                    Beställningsvara • Leverans 4–8 veckor
+                </div>
+                <div class="top-bar-item">
+                    <img src="/assets/images/iade.svg" alt="Öppet köp" width="28" height="28">
+                    30 dagars öppet köp
+                </div>
+                <div class="top-bar-item">
+                    <img src="/assets/images/door.svg" alt="Hemleverans" width="28" height="28">
+                    Hemleverans
+                </div>
+                <!-- Tekrar başa dönmek için ilk item kopyası -->
+                <div class="top-bar-item">
+                    <img src="/assets/images/truck.svg" alt="Leveranstid" width="28" height="28">
+                    Beställningsvara • Leverans 4–8 veckor
+                </div>
+            </div>
+        </div>
+        <div class="top-bar-right">
+            🔥 Upp till 50% REA på alla produkter!
+        </div>
+    </div>
+</div>
+
+<!-- ========== MAIN HEADER ========== -->
+<header class="main-header" id="main-header">
+    <div class="header-main">
+        <div class="header-left">
+            <button class="menu-toggle-btn" id="open-mobile-menu-btn" aria-label="Öppna meny">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="/" class="logo">DEKORIST</a>
+        </div>
+        
+            <nav class="desktop-nav" aria-label="Huvudmeny">
+            <ul class="nav-list" id="desktop-nav-list">
+                <li><a href="/mattor/">Mattor</a></li>
+                <li><a href="/gardiner/">Gardiner</a></li>
+                <li><a href="/bord-stolar/">Bord &amp; Stolar</a></li>
+                <li><a href="/erbjudande/" class="nav-sale">Erbjudande</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+            <button class="header-icon-btn" id="search-open-btn" title="Sök" aria-label="Sök">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </button>
+            <a href="/favoriler/" class="header-icon-btn" title="favoriler" aria-label="favoriler">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span class="icon-badge wishlist-count-badge">0</span>
+            </a>
+            <button class="header-icon-btn" id="open-mini-cart-btn" title="Varukorg" aria-label="Varukorg">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <span class="icon-badge cart-count-badge">0</span>
+            </button>
+        </div>
+    </div>
+<div class="mega-menu-panel" id="mega-menu-panel" aria-hidden="true"></div>
+</header>
+
+<!-- ========== SEARCH POPUP ========== -->
+<div class="search-popup-overlay" id="search-popup-overlay">
+    <div class="search-popup-inner">
+        <button class="search-close-btn" id="close-search-popup" aria-label="Stäng sök">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div class="search-field-wrap">
+            <svg class="search-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="live-search-input" class="search-input-field" placeholder="Sök namn, stil..." autocomplete="off">
+        </div>
+        <div id="search-results-display" style="display: none;"></div>
+    </div>
+</div>
+
+<!-- ========== MOBIL MENU ========== -->
+<div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+<div class="mobile-menu-drawer" id="mobile-menu-drawer">
+    <div class="mobile-menu-header">
+        <a href="/" class="logo">DEKORIST</a>
+        <button class="mobile-close-btn" id="close-mobile-menu" aria-label="Stäng meny">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+    </div>
+    <div class="mobile-menu-body">
+        <nav>
+             <ul class="mobile-nav-list">
+                <li><a href="/mattor/">Mattor</a></li>
+                <li><a href="/metervara/">Metervara</a></li>
+                <li><a href="/gangmattor/">Gångmattor</a></li>
+                <li><a href="/badrumsmattor/">Badrumsmattor</a></li>
+                 <li><a href="/gardiner/">gardiner</a></li>
+                <li><a href="/rea/" class="mobile-sale">REA</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="mobile-menu-footer">
+        © 2021 - 2026 DEKORIST
+    </div>
+</div>
+
+<!-- ========== MINI CART ========== -->
+<div class="mini-cart-overlay" id="mini-cart-overlay"></div>
+<div class="mini-cart-drawer" id="mini-cart-drawer">
+    <div class="mini-cart-header">
+        <h3>Din Kundvagn</h3>
+        <button class="mini-cart-close" id="close-mini-cart" aria-label="Stäng varukorg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+    </div>
+    <div class="mini-cart-body">
+        <div class="cart-empty-state" id="cart-empty-state">
+            <svg class="cart-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <p>Din varukorg är tom.</p>
+            <a href="/mattor" class="cart-empty-btn">Shoppa Nu</a>
+        </div>
+        <div class="cart-filled-state" id="cart-filled-state" style="display: none;"></div>
+    </div>
+    <div class="mini-cart-footer" id="mini-cart-footer" style="display: none;">
+    <div class="cart-summary-line">
+        <span class="summary-label">Frakt</span>
+        <span class="summary-value" id="cart-shipping-cost">Frakt beräknas i kassan</span>
+    </div>
+    <div class="cart-summary-line discount-line" id="discount-wrapper" style="display: none;">
+        <span class="summary-label">Rabatt:</span>
+        <span class="summary-value discount-amount" id="cart-total-discount"></span>
+    </div>
+    <hr class="cart-divider">
+    <div class="cart-summary-line grand-total-line">
+        <span class="summary-label">Totalt <span class="tax-note">(inkl moms)</span></span>
+        <span class="summary-value" id="cart-grand-total"></span>
+    </div>
+    <a href="/kassa" class="checkout-btn">Till kassan</a>
+ </div>
+</div>
+
+<main class="legal-page-container" style="max-width: 800px; margin: 40px auto; padding: 0 20px; font-family: var(--dk-font-body, sans-serif); line-height: 1.6; color: #333;">
+    <h1 style="font-size: 28px; margin-bottom: 10px; color: #1a1a1a;">Integritetspolicy</h1>
+    <p style="font-size: 14px; color: #666; margin-bottom: 30px;">Senast uppdaterad: Juli 2026</p>
+
+    <p>Vi på <strong>DEKORIST & Gardiner</strong> (Hakki Islek, org.nr 19770426-7231) värnar om din personliga integritet. Denna integritetspolicy förklarar hur vi samlar in, använder och skyddar dina personuppgifter i enlighet med dataskyddsförordningen (GDPR).</p>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;">
+
+    <h2 style="font-size: 20px; color: #1a1a1a; margin-top: 20px;">1. Vilka uppgifter samlar vi in?</h2>
+    <p>När du besöker vår hemsida eller gör ett köp samlar vi in följande uppgifter för att kunna fullfölja vårt avtal med dig:</p>
+    <ul>
+        <li>Namn och adressuppgifter (för leverans och fakturering)</li>
+        <li>E-postadress och telefonnummer (för orderbekräftelse och leveransavisering)</li>
+        <li>IP-adress och information om din användning av vår webbplats (via cookies)</li>
+    </ul>
+
+    <h2 style="font-size: 20px; color: #1a1a1a; margin-top: 20px;">2. Varför behandlar vi dina uppgifter?</h2>
+    <p>Vi behandlar dina uppgifter för att:</p>
+    <ul>
+        <li>Kunna hantera och skicka dina beställningar.</li>
+        <li>Kommunicera med dig angående din order och erbjuda kundservice.</li>
+        <li>Följa lagkrav, exempelvis bokföringslagen.</li>
+        <li>Skicka nyhetsbrev om du uttryckligen har gett ditt samtycke till detta.</li>
+    </ul>
+
+    <h2 style="font-size: 20px; color: #1a1a1a; margin-top: 20px;">3. Hur länge sparar vi dina uppgifter?</h2>
+    <p>Vi sparar endast dina uppgifter så länge det krävs för att fullfölja våra åtaganden mot dig, eller så länge som krävs enligt svensk lag (t.ex. sparas bokföringsmaterial i 7 år enligt bokföringslagen).</p>
+
+    <h2 style="font-size: 20px; color: #1a1a1a; margin-top: 20px;">4. Delning av uppgifter till tredje part</h2>
+    <p>Vi säljer aldrig dina uppgifter vidare till tredje part. Vi delar endast nödvändig information med betrodda samarbetspartners för att genomföra ditt köp och din leverans:</p>
+    <ul>
+        <li><strong>Betaltjänster:</strong> Klarna, VISA, Mastercard för att hantera säkra betalningar.</li>
+        <li><strong>Fraktbolag:</strong> PostNord, DHL, UPS för att leverera dina varor till rätt adress.</li>
+    </ul>
+
+    <h2 style="font-size: 20px; color: #1a1a1a; margin-top: 20px;">5. Dina rättigheter</h2>
+    <p>Enligt GDPR har du rätt till följande när som helst:</p>
+    <ul>
+        <li>Att få ett utdrag på vilka personuppgifter vi har sparade om dig.</li>
+        <li>Att begära rättelse eller radering av dina personuppgifter (såvida de inte krävs för att följa andra lagar som bokföringslagen).</li>
+        <li>Att när som helst avbryta prenumerationen på vårt nyhetsbrev.</li>
+    </ul>
+
+    <h2 style="font-size: 20px; color: #1a1a1a; margin-top: 20px;">6. Kontaktuppgifter för dataskydd</h2>
+    <p>Om du har frågor om dina personuppgifter eller vill utnyttja dina rättigheter, är du välkommen att kontakta oss på:</p>
+    <p style="background: #f9f9f9; padding: 15px; border-radius: 4px; border-left: 3px solid #1a1a1a;">
+        <strong>Personuppgiftsansvarig:</strong> Hakki Islek<br>
+        <strong>E-post:</strong> <a href="mailto:info@dekorist.se">info@dekorist.se</a><br>
+        <strong>Adress:</strong> Agnesfridsvägen 3, 212 37 Malmö, Sweden
+    </p>
+</main>
+
+   <!-- ========== GOOGLE REVIEWS ========== -->
+<section class="google-reviews-section">
+    <div class="reviews-container">
+        <div class="reviews-header">
+            <div class="google-badge">
+                <img src="https://www.gstatic.com/images/branding/product/1x/googleg_48dp.png" alt="Google" class="google-logo">
+                <div class="rating-info">
+                    <div class="rating-row">
+                        <span class="rating-score">4.3</span>
+                        <div class="stars-outer">
+                            <span class="stars-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <div class="stars-inner" style="width: 86%;">
+                                <span class="stars-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="review-count">14 recensioner</span>
+                </div>
+            </div>
+            <h2 class="reviews-title">Vad våra kunder säger</h2>
+        </div>
+
+         <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-meta">
+                    <span class="reviewer-name">If metall</span>
+                    <span class="review-date">För 1 år sedan</span>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Vi köpte två mattor till vår expedition som hade både mycket god kvalitet och ett mycket rimligt pris."</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-meta">
+                    <span class="reviewer-name">Ann Krets</span>
+                    <span class="review-date">För 1 år sedan</span>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Jag köpte en matta för flera år sedan och den är ff som ny. Köpte ytterligare en i förra veckan på rea. Gillar dom för att de har en undersida som inte glider och att man lätt kan tvätta av fläckar om man råkar spilla."</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-meta">
+                    <span class="reviewer-name">Ahmet Özmehak</span>
+                    <span class="review-date">För 2 månader sedan</span>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Trevligt"</p>
+            </div>
+        </div>
+        
+        <div class="reviews-footer">
+            <a href="https://g.page/r/Ccgg-v-8e685EBM/review" target="_blank" class="view-all-reviews">
+                Läs alla recensioner på Google
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer class="modern-footer">
+    <div class="footer-main">
+        <div class="footer-inner">
+            <div class="grid-container">
+                <!-- 1. Brand Kolonu -->
+                <div class="footer-col brand-col">
+                    <h2 class="footer-logo">DEKORIST & Gardiner</h2>
+                    <p>Kvalitetsmattor och eleganta gardiner för varje hem. Vi handplockar varje produkt med omsorg och passion.</p>
+                </div>
+
+                <!-- 2. Akordeon Kolonu -->
+                <div class="footer-col acc-col">
+                    <h3 class="acc-trigger">
+                        Kundservice & Villkor 
+                        <i class="fas fa-chevron-down"></i>
+                    </h3>
+                    <ul class="acc-content">
+                        <li><a href="/kontakt/">Kontakta Oss</a></li>
+                        <li><a href="/kopvillkor/">Köpvillkor & Retur</a></li>
+                        <li><a href="/integritetspolicy/">Integritetspolicy</a></li> 
+                    </ul>
+                </div>
+
+                <!-- 3. Newsletter Kolonu -->
+                <div class="footer-col newsletter-col">
+                    <h3>Nyhetsbrev</h3>
+                    <p class="newsletter-desc">Få exklusiva erbjudanden och inspiration direkt till din inkorg.</p>
+                    <form class="m-newsletter-form">
+                        <input type="email" placeholder="Din e-post" required>
+                        <button type="submit">Skicka</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-methods">
+        <div class="footer-inner method-grid">
+            <div class="method-box">
+                <h4>Vi levererar med</h4>
+                <div class="icons-row">
+                    <img src="/assets/images/postnord.webp" alt="Postnord">
+                    <img src="/assets/images/dhl.png" alt="DHL">
+                    <img src="/assets/images/ups.svg" alt="UPS">
+                </div>
+            </div>
+
+            <div class="method-box">
+                <h4>Betalningsalternativ</h4>
+                <div class="icons-row">
+                    <img src="/assets/images/klarna.svg" alt="Klarna">
+                    <img src="/assets/images/visa.svg" alt="Visa">
+                    <img src="/assets/images/mastercard.svg" alt="Mastercard">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-inner bottom-flex">
+            <div class="bottom-left">
+                <p>&copy; 2021 - 2026 DEKORIST</p>
+            </div>
+            <div class="bottom-center">
+                <span class="center-logo">DEKORIST</span>
+            </div>
+            <div class="bottom-right">
+                <div class="footer-socials">
+                    <a href="#" target="_blank" title="Instagram">
+                        <img src="/assets/images/instagram.svg" alt="Instagram">
+                    </a>
+                    <a href="#" target="_blank" title="Facebook">
+                        <img src="/assets/images/facebook.svg" alt="Facebook">
+                    </a>
+                    <a href="#" target="_blank" title="Pinterest">
+                        <img src="/assets/images/pinterest.svg" alt="Pinterest">
+                    </a>
+                    <a href="#" target="_blank" title="TikTok">
+                        <img src="/assets/images/tiktok.svg" alt="TikTok">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ============================================
+     WHATSAPP FLOATING BUTTON
+     ============================================ -->
+<a href="https://wa.me/46763016775?text=Hej!%20Jag%20har%20en%20fråga%20om%20DEKORIST." 
+   target="_blank" 
+   rel="noopener noreferrer"
+   class="whatsapp-float"
+   aria-label="Chatta med oss på WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/>
+    </svg>
+</a>
+
+   <!-- Scripts -->
+    <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/mega-menu.js"></script>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/index.js"></script>
+</body>
+</html>
